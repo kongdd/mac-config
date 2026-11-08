@@ -10,7 +10,7 @@
 *.png
 *.mdb
 
-plugins
+# plugins
 *.db
 
 filezilla
@@ -32,3 +32,4 @@ nas
 
 autossh
 code-server
+network

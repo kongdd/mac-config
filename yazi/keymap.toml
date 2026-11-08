@@ -1,4 +1,9 @@
 [[mgr.prepend_keymap]]
+on = "a"
+run = "plugin office-create"
+desc = "创建文件或 Office 文档"
+
+[[mgr.prepend_keymap]]
 on = "<D-e>"
 run = 'shell "open ."'
 desc = "在 Finder 中打开当前目录"
