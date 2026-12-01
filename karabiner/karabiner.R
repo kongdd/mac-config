@@ -6,11 +6,9 @@ windows <- app("com.microsoft.rdc.macos")
 not_windows <- app("com.microsoft.rdc.macos", TRUE)
 
 editors <- app(c("com.microsoft.VSCode", "dev.zed.Zed"))
-not_editors <- app(c("com.microsoft.VSCode", "dev.zed.Zed"), TRUE)
 
 # 专用规则优先于通用规则，避免右侧按键被提前匹配。
 rules <- list(
-  rule("所有设备：Command+L → Control+L", maps(c("command+l" = "left_control+l"))),
   rule(
     "select to file home/end (k380/editors)",
     maps(
@@ -36,20 +34,16 @@ rules <- list(
     )
   ),
   rule(
-    "所有键盘：F11 → Control+Command+F，F7 → Option+S（排除 Windows App）",
+    "所有键盘：F7 → Option+S（排除 Windows App）",
     maps(
-      c("f11" = "left_control+left_command+f", "f7" = "left_option+s"),
+      c("f7" = "left_option+s"),
       cond = list(not_windows),
       optional = c("fn", "caps_lock")
     )
   ),
   rule(
-    "Excel：Ctrl+Enter → Ctrl+Option+Enter（兼容 K380 Ctrl/Command 对调）",
+    "K380 / Excel：Ctrl+Enter → Ctrl+Option+Enter",
     list(
-      remap(
-        "control+return_or_enter", "left_control+left_option+return_or_enter",
-        cond = list(app("com.microsoft.Excel"))
-      ),
       remap(
         "left_command+return_or_enter", "left_control+left_option+return_or_enter",
         cond = list(app("com.microsoft.Excel"), k380)
@@ -57,33 +51,15 @@ rules <- list(
     )
   ),
   rule(
-    "Word：Command+←/→ 翻页，Command+↑/↓ 到文档首尾（兼容 K380 Ctrl/Command 对调）",
-    c(
-      maps(
-        c(
-          "command+left_arrow" = "left_command+page_up",
-          "command+right_arrow" = "left_command+page_down",
-          "command+up_arrow" = "left_command+home",
-          "command+down_arrow" = "left_command+end"
-        ),
-        cond = list(app("com.microsoft.Word"))
+    "K380 / Word：Command+←/→ 翻页，Command+↑/↓ 到文档首尾",
+    maps(
+      c(
+        "control+left_arrow" = "left_command+page_up",
+        "control+right_arrow" = "left_command+page_down",
+        "control+up_arrow" = "left_command+home",
+        "control+down_arrow" = "left_command+end"
       ),
-      maps(
-        c(
-          "control+left_arrow" = "left_command+page_up",
-          "control+right_arrow" = "left_command+page_down",
-          "control+up_arrow" = "left_command+home",
-          "control+down_arrow" = "left_command+end"
-        ),
-        cond = list(app("com.microsoft.Word"), k380)
-      )
-    )
-  ),
-  rule(
-    "Command+H：VS Code / Zed → Command+Option+F，其他应用禁用",
-    list(
-      remap("command+h", "left_command+left_option+f", cond = list(editors)),
-      remap("command+h", "vk_none", cond = list(not_editors))
+      cond = list(app("com.microsoft.Word"), k380)
     )
   ),
   rule(
