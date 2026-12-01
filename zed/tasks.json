@@ -6,5 +6,33 @@
     "use_new_terminal": false,
     "reveal": "never",
     "hide": "always"
-  }
+  },
+  {
+        "label": "Reset soft to $ZED_GIT_SHA_SHORT",
+        "command": "git",
+        "args": ["reset", "--soft", "$ZED_GIT_SHA"],
+        "hide": "on_success",
+        "tags": ["git-command"]
+    },
+    {
+        "label": "Reset hard to $ZED_GIT_SHA_SHORT (discards changes)",
+        "command": "git",
+        "args": ["reset", "--hard", "$ZED_GIT_SHA"],
+        "hide": "on_success",
+        "tags": ["git-command"]
+    },
+    {
+        "label": "Delete local tag $ZED_GIT_REF",
+        "command": "git",
+        "args": ["tag", "--delete", "$ZED_GIT_REF"],
+        "hide": "on_success",
+        "tags": ["git-command"]
+    },
+    {
+        "label": "Push tag $ZED_GIT_REF to origin",
+        "command": "git",
+        "args": ["push", "origin", "refs/tags/$ZED_GIT_REF"],
+        "hide": "on_success",
+        "tags": ["git-command"]
+    }
 ]

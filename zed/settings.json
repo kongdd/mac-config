@@ -16,6 +16,7 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
     // 保留默认排除项，并隐藏群晖元数据目录。
+    "diff_view_style": "split",
     "file_scan_exclusions": [
         "**/.git",
         "**/.svn",
@@ -29,7 +30,8 @@
         "**/Thumbs.db",
         "**/.classpath",
         "**/.settings",
-        "**/@eaDir"
+        "**/@eaDir",
+        "**/node_modules"
     ],
     "disable_ai": false,
     "cursor_shape": "bar",
@@ -41,6 +43,44 @@
                 {
                     "paths": [
                         "/public/home/kongdd"
+                    ]
+                }
+            ]
+        },
+        {
+            "host": "amd",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/home/kong"
+                    ]
+                }
+            ]
+        },
+        {
+            "host": "DaYu",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/share/Data/ERA5L/Liuyongjiao/Research_VegResponseMod_XGB"
+                    ]
+                },
+                {
+                    "paths": [
+                        "/share/home/kong"
+                    ]
+                }
+            ]
+        },
+        {
+            "host": "dixin",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/data/users/kongdd"
                     ]
                 }
             ]
@@ -96,6 +136,7 @@
         "trust_all_worktrees": true,
     },
     "terminal": {
+        "dock": "right",
         "copy_on_select": true,
         "button": true,
         "font_size": 14.0,

@@ -22,7 +22,15 @@ gh
 nfs4-idmap
 herdr
 herdr-app
+!herdr-app/keys.json
 herdr.sock.agent
+
+sunshine
+yazi
+flutter
+bridges
+macmon.json
+
 credentials
 
 *.conf

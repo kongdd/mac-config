@@ -22,7 +22,17 @@
 
 k380键盘需配合<https://github.com/kongdd/k380_fn.rs>使用。
 
-## 1.3 手机远程
+## 1.3 Remote IDE
+
+- `code-server`
+- `px0`
+
+```bash
+chrome://net-internals/#hsts
+```
+在 Delete domain security policies 输入`ecohydro.top`，这样http网址可以在chrome中打开
+
+## 1.4 手机远程
 
 - `termius`: +ssh，手机远程电脑（需要有网络知识基础，ip互通）；
 - `rathole`: ip打洞，需要有一个具有公网ip的云服务器；
