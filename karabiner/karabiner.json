@@ -149,27 +149,6 @@
                         ]
                     },
                     {
-                        "description": "所有设备：右 Command → Home，右 Option → End",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "right_command",
-                                    "modifiers": { "optional": ["any"] }
-                                },
-                                "to": [{ "key_code": "home" }],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "right_option",
-                                    "modifiers": { "optional": ["any"] }
-                                },
-                                "to": [{ "key_code": "end" }],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "K380 / Excel：Ctrl+Enter → Ctrl+Option+Enter",
                         "manipulators": [
                             {

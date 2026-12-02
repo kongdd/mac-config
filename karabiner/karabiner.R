@@ -6,7 +6,7 @@ windows <- app("com.microsoft.rdc.macos")
 
 editors <- app(c("com.microsoft.VSCode", "dev.zed.Zed"))
 
-# 专用规则优先于通用规则，避免右侧按键被提前匹配。
+# 通用的右 Command / Option 映射由 Hammerspoon 管理。
 rules <- list(
   rule(
     "select to file home/end (k380/editors)",
@@ -19,17 +19,6 @@ rules <- list(
       ),
       cond = list(k380, editors),
       optional = c("caps_lock", "shift")
-    )
-  ),
-  rule(
-    "所有设备：右 Command → Home，右 Option → End",
-    maps(
-      c(
-        # "right_control" = "right_command+left_arrow", #? 远程调试 win -> mac
-        "right_command" = "home",
-        "right_option" = "end"
-      ),
-      optional = "any"
     )
   ),
   rule(
