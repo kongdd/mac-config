@@ -34,14 +34,6 @@ rules <- list(
     )
   ),
   rule(
-    "所有键盘：F7 → Option+S（排除 Windows App）",
-    maps(
-      c("f7" = "left_option+s"),
-      cond = list(not_windows),
-      optional = c("fn", "caps_lock")
-    )
-  ),
-  rule(
     "K380 / Excel：Ctrl+Enter → Ctrl+Option+Enter",
     list(
       remap(

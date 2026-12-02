@@ -170,32 +170,6 @@
                         ]
                     },
                     {
-                        "description": "所有键盘：F7 → Option+S（排除 Windows App）",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.microsoft\\.rdc\\.macos$"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "f7",
-                                    "modifiers": { "optional": ["fn", "caps_lock"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "s",
-                                        "modifiers": ["left_option"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "K380 / Excel：Ctrl+Enter → Ctrl+Option+Enter",
                         "manipulators": [
                             {
