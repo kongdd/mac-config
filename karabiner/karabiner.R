@@ -3,7 +3,6 @@
 source("~/.config/karabiner/main_pkgs.R")
 
 windows <- app("com.microsoft.rdc.macos")
-not_windows <- app("com.microsoft.rdc.macos", TRUE)
 
 editors <- app(c("com.microsoft.VSCode", "dev.zed.Zed"))
 
@@ -59,14 +58,6 @@ rules <- list(
     maps(
       c("left_command" = "left_option", "left_option" = "left_command"),
       cond = list(k380, windows),
-      optional = "any"
-    )
-  ),
-  rule(
-    "K380：左 Ctrl ↔ Command（排除 Windows App）",
-    maps(
-      c("left_control" = "left_command", "left_command" = "left_control"),
-      cond = list(k380, not_windows),
       optional = "any"
     )
   )
